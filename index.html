@@ -1,0 +1,950 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operação Recepção | Arquivo Confidencial</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #0c1020;
+  --panel: #171d32;
+  --panel2: #202943;
+  --purple: #a78bfa;
+  --blue: #60a5fa;
+  --green: #4ade80;
+  --red: #fb7185;
+  --text: #f1f5f9;
+  --muted: #a5b1c8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 15% 10%, #29245b 0%, transparent 40%),
+    radial-gradient(ellipse at 90% 85%, #102c4c 0%, transparent 40%),
+    var(--bg);
+  color: var(--text);
+  font-family: Inter, sans-serif;
+  min-height: 100vh;
+  padding: 25px 15px 50px;
+}
+
+.container {
+  max-width: 760px;
+  margin: auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.logo {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--purple);
+  letter-spacing: 2px;
+}
+
+.status {
+  font-size: 11px;
+  color: var(--green);
+  border: 1px solid #286447;
+  background: #143323;
+  padding: 7px 11px;
+  border-radius: 30px;
+  letter-spacing: 1px;
+}
+
+.hero {
+  text-align: center;
+  padding: 35px 15px 30px;
+}
+
+.icon {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.eyebrow {
+  color: var(--purple);
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 3px;
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: clamp(29px, 6vw, 46px);
+  margin: 0;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+h1 span { color: var(--purple); }
+
+.subtitle {
+  color: var(--muted);
+  max-width: 510px;
+  margin: 17px auto 0;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.panel {
+  background: rgba(23,29,50,.94);
+  border: 1px solid #35405e;
+  border-radius: 17px;
+  padding: 25px;
+  margin-bottom: 17px;
+  box-shadow: 0 15px 45px #00000025;
+}
+
+.panel h2 {
+  font-size: 19px;
+  margin: 0 0 12px;
+}
+
+.panel p {
+  color: #c4cee0;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.story {
+  border-left: 3px solid var(--purple);
+  background: #a78bfa12;
+  padding: 15px 17px;
+  border-radius: 0 10px 10px 0;
+  color: #dce2f2;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 20px 0;
+}
+
+.instructions {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.instruction {
+  background: var(--panel2);
+  border-radius: 10px;
+  padding: 13px;
+  font-size: 12px;
+  color: #d5dcef;
+  line-height: 1.6;
+}
+
+.instruction b {
+  color: var(--blue);
+  display: block;
+  margin-bottom: 5px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  transition: .2s;
+}
+
+.primary {
+  width: 100%;
+  padding: 16px;
+  border-radius: 10px;
+  background: linear-gradient(110deg,#8b5cf6,#4f83e9);
+  color: white;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: .5px;
+}
+
+.primary:hover { filter: brightness(1.15); transform: translateY(-1px); }
+
+.progress-area { margin-bottom: 20px; }
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 9px;
+  font-family: 'DM Mono', monospace;
+}
+
+.progress {
+  height: 7px;
+  background: #303a54;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg,var(--purple),var(--blue));
+  transition: .4s;
+}
+
+.stage-label {
+  color: var(--purple);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.case-title {
+  font-size: 24px;
+  margin: 0 0 10px;
+}
+
+.case-description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.evidence {
+  background: #10182c;
+  border: 1px solid #344260;
+  border-radius: 12px;
+  padding: 17px;
+  margin: 20px 0;
+}
+
+.evidence-title {
+  font-family: 'DM Mono', monospace;
+  color: var(--blue);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.evidence p {
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 7px 0;
+  color: #dce4f5;
+}
+
+.question {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+  margin: 22px 0 14px;
+}
+
+.option {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: #202943;
+  border: 1px solid #394866;
+  border-radius: 11px;
+  padding: 14px;
+  margin: 9px 0;
+  cursor: pointer;
+  transition: .2s;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.option:hover {
+  border-color: var(--purple);
+  background: #292d4d;
+}
+
+.option.selected {
+  border-color: var(--purple);
+  background: #8b5cf626;
+}
+
+.option input {
+  accent-color: var(--purple);
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.justification {
+  width: 100%;
+  min-height: 90px;
+  padding: 13px;
+  resize: vertical;
+  border-radius: 10px;
+  border: 1px solid #394866;
+  background: #10182c;
+  color: white;
+  font-family: inherit;
+  font-size: 13px;
+  margin: 8px 0 15px;
+  outline: none;
+}
+
+.justification:focus { border-color: var(--purple); }
+
+.justification::placeholder { color: #8995ad; }
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.actions .primary { flex: 1; }
+
+.hint-btn {
+  background: #30334c;
+  color: #d9ccff;
+  padding: 13px 15px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hint-box {
+  display: none;
+  background: #302747;
+  color: #e4d8ff;
+  padding: 13px;
+  border-radius: 10px;
+  margin: 12px 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.feedback {
+  display: none;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 15px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.feedback.error {
+  display: block;
+  background: #4b202d;
+  color: #fecdd3;
+  border: 1px solid #9f344e;
+}
+
+.feedback.success {
+  display: block;
+  background: #143b2b;
+  color: #bbf7d0;
+  border: 1px solid #27774c;
+}
+
+.code-reveal {
+  display: none;
+  text-align: center;
+  background: #111d31;
+  border: 1px solid #397653;
+  border-radius: 12px;
+  padding: 18px;
+  margin-top: 18px;
+}
+
+.code-reveal small {
+  display: block;
+  color: var(--green);
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+.code-number {
+  color: var(--green);
+  font-size: 35px;
+  font-weight: 800;
+  margin: 8px;
+  letter-spacing: 8px;
+}
+
+.score {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.lock-area {
+  text-align: center;
+  padding: 10px 0;
+}
+
+.lock {
+  font-size: 45px;
+  margin-bottom: 12px;
+}
+
+.code-input {
+  width: 180px;
+  text-align: center;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 12px;
+  font-size: 27px;
+  color: white;
+  background: #10182c;
+  border: 1px solid #59688b;
+  border-radius: 10px;
+  padding: 13px 10px;
+  margin: 15px 0;
+  outline: none;
+}
+
+.footer {
+  text-align: center;
+  color: #69758e;
+  font-size: 10px;
+  margin-top: 30px;
+  letter-spacing: 1px;
+}
+
+.hidden { display: none !important; }
+
+@media(max-width:500px) {
+  .panel { padding: 19px; }
+  .instructions { grid-template-columns: 1fr; }
+  .case-title { font-size: 21px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="topbar">
+    <div class="logo">CENTRAL DE INVESTIGAÇÃO // RH</div>
+    <div class="status">● SISTEMA ONLINE</div>
+  </div>
+
+  <section id="intro">
+    <div class="hero">
+      <div class="icon">🕵️</div>
+      <div class="eyebrow">ARQUIVO CONFIDENCIAL Nº 047</div>
+      <h1>OPERAÇÃO <span>RECEPÇÃO</span></h1>
+      <p class="subtitle">
+        Um atendimento deu errado. Quatro enigmas precisam ser resolvidos.
+        Você consegue descobrir onde tudo começou?
+      </p>
+    </div>
+
+    <div class="panel">
+      <h2>📁 O caso está aberto</h2>
+      <p>
+        Na última semana, uma empresa recebeu uma reclamação formal de um
+        cliente. O relato aponta problemas na recepção, falhas de comunicação
+        e informações incorretas.
+      </p>
+
+      <div class="story">
+        "Fui à empresa para resolver uma questão simples. Ninguém parecia
+        saber o que estava acontecendo. Precisei repetir minhas informações
+        várias vezes, fui encaminhado para o lugar errado e saí sem uma
+        solução."
+        <br><br>
+        <b>— Relato do cliente misterioso</b>
+      </div>
+
+      <p>
+        A direção disponibilizou alguns registros do atendimento. Sua missão
+        é investigar as evidências, solucionar quatro desafios e descobrir
+        o código que libera o relatório final.
+      </p>
+
+      <div class="instructions">
+        <div class="instruction">
+          <b>🔎 INVESTIGUE</b>
+          Leia as pistas com atenção. Nem tudo é o que parece.
+        </div>
+        <div class="instruction">
+          <b>🧠 RACIOCINE</b>
+          As respostas dependem da análise das situações.
+        </div>
+        <div class="instruction">
+          <b>✍️ JUSTIFIQUE</b>
+          Escreva seu raciocínio para validar cada resposta.
+        </div>
+        <div class="instruction">
+          <b>🔐 DESBLOQUEIE</b>
+          Descubra um número secreto em cada fase.
+        </div>
+      </div>
+
+      <button class="primary" onclick="startGame()">
+        INICIAR INVESTIGAÇÃO →
+      </button>
+    </div>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="progress-area">
+      <div class="progress-info">
+        <span id="progressText">FASE 01 DE 04</span>
+        <span id="scoreText">PONTUAÇÃO: 100</span>
+      </div>
+      <div class="progress">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="stage-label" id="stageLabel">INVESTIGAÇÃO 01</div>
+      <h2 class="case-title" id="stageTitle"></h2>
+      <p class="case-description" id="stageDescription"></p>
+
+      <div class="evidence">
+        <div class="evidence-title">📂 DOCUMENTO ENCONTRADO</div>
+        <div id="evidenceContent"></div>
+      </div>
+
+      <div class="question" id="questionText"></div>
+      <div id="options"></div>
+
+      <p style="font-size:12px;color:#a5b1c8;margin-top:22px;">
+        Antes de confirmar, explique seu raciocínio. Não basta adivinhar!
+      </p>
+
+      <textarea
+        id="reason"
+        class="justification"
+        placeholder="Explique por que essa é a melhor decisão e o que ela evita..."
+      ></textarea>
+
+      <div class="actions">
+        <button class="primary" id="submitBtn" onclick="checkAnswer()">
+          VALIDAR SOLUÇÃO →
+        </button>
+        <button class="hint-btn" onclick="showHint()">
+          💡 DICA
+        </button>
+      </div>
+
+      <div class="hint-box" id="hintBox"></div>
+      <div class="feedback" id="feedback"></div>
+
+      <div class="code-reveal" id="codeReveal">
+        <small>🔓 NÚMERO DESCOBERTO</small>
+        <div class="code-number" id="revealedNumber"></div>
+        <p id="revealMessage" style="font-size:12px;color:#b6c5d9;"></p>
+        <button class="primary" onclick="nextStage()">
+          AVANÇAR PARA A PRÓXIMA FASE →
+        </button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="score">
+        🔐 CÓDIGO PARCIAL:
+        <span id="partialCode" style="color:#a78bfa;letter-spacing:5px;">
+          _ _ _ _
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section id="finalLock" class="hidden">
+    <div class="hero">
+      <div class="icon">🔐</div>
+      <div class="eyebrow">ÚLTIMA ETAPA</div>
+      <h1>O ÚLTIMO <span>ACESSO</span></h1>
+      <p class="subtitle">
+        Você encontrou os quatro números. Agora precisa organizá-los
+        corretamente para abrir o relatório.
+      </p>
+    </div>
+
+    <div class="panel lock-area">
+      <div class="lock">🔒</div>
+      <h2>Digite o código de acesso</h2>
+      <p>Utilize os números encontrados nas quatro investigações,
+      respeitando a ordem em que foram descobertos.</p>
+
+      <input
+        id="finalCode"
+        class="code-input"
+        maxlength="4"
+        inputmode="numeric"
+        placeholder="____"
+        autocomplete="off"
+      >
+
+      <br>
+      <button class="primary" onclick="checkFinalCode()">
+        DESBLOQUEAR RELATÓRIO →
+      </button>
+      <div class="feedback" id="finalFeedback"></div>
+    </div>
+  </section>
+
+  <section id="ending" class="hidden">
+    <div class="hero">
+      <div class="icon">🏆</div>
+      <div class="eyebrow">ARQUIVO DESBLOQUEADO</div>
+      <h1>CASO <span>RESOLVIDO!</span></h1>
+      <p class="subtitle">
+        Você concluiu a investigação e identificou os principais problemas
+        que comprometeram a experiência do cliente.
+      </p>
+    </div>
+
+    <div class="panel">
+      <h2>📋 RELATÓRIO FINAL</h2>
+      <div class="story">
+        A investigação revelou que o problema não foi causado por um único
+        erro, mas por uma sequência de falhas no processo de atendimento.
+      </div>
+
+      <p><b>As principais falhas identificadas:</b></p>
+
+      <p>01. Falta de organização e atenção na recepção.</p>
+      <p>02. Comunicação sem escuta e compreensão da necessidade do cliente.</p>
+      <p>03. Ausência de cuidado ao transmitir informações.</p>
+      <p>04. Falta de responsabilidade no encaminhamento e acompanhamento.</p>
+
+      <div class="evidence">
+        <div class="evidence-title">💡 CONCLUSÃO DA INVESTIGAÇÃO</div>
+        <p>
+          Um atendimento de qualidade não depende apenas de educação.
+          Ele exige escuta ativa, comunicação clara, empatia, organização,
+          postura profissional e iniciativa para solucionar demandas.
+        </p>
+      </div>
+
+      <h2>🧠 ÚLTIMA MISSÃO: REFLEXÃO</h2>
+      <p>
+        Se você pudesse mudar apenas uma atitude da equipe dessa empresa
+        para evitar a reclamação, qual seria? Explique sua escolha.
+      </p>
+
+      <textarea
+        class="justification"
+        id="reflection"
+        placeholder="Escreva sua conclusão..."
+      ></textarea>
+
+      <div class="score" id="finalScore"></div>
+      <button class="primary" onclick="finishGame()">
+        FINALIZAR INVESTIGAÇÃO
+      </button>
+      <div id="thanks" class="feedback success"></div>
+    </div>
+  </section>
+
+  <div class="footer">
+    OPERAÇÃO RECEPÇÃO · TREINAMENTO DE ATENDIMENTO AO CLIENTE
+  </div>
+</div>
+
+<script>
+const stages = [
+  {
+    title: "A RECEPÇÃO EM COLAPSO",
+    description:
+      "O primeiro registro mostra que três situações aconteceram praticamente ao mesmo tempo. Descubra qual atitude demonstra organização e qualidade no atendimento.",
+    evidence: `
+      <p>📌 REGRA DA EMPRESA: Todo cliente que chega deve ser reconhecido e acolhido, mesmo que precise aguardar.</p>
+      <p>📌 REGRA DA EMPRESA: Quem já está sendo atendido não deve ser simplesmente abandonado.</p>
+      <p>📌 REGISTRO: Um cliente está sendo atendido no balcão. Outro acaba de chegar. O telefone começa a tocar.</p>
+    `,
+    question:
+      "Qual seria a melhor conduta do profissional da recepção diante dessa situação?",
+    options: [
+      "Interromper o atendimento presencial para atender o telefone, pois uma ligação não deve ficar sem resposta.",
+      "Reconhecer a chegada do novo cliente com cordialidade, concluir o atendimento em andamento e depois organizar as demais demandas.",
+      "Ignorar a chegada do novo cliente e continuar trabalhando normalmente até que ele solicite ajuda.",
+      "Pedir que todos aguardem e tentar resolver as três situações simultaneamente."
+    ],
+    correct: 1,
+    digit: "5",
+    hint:
+      "Observe as duas regras da empresa. Existe uma diferença entre reconhecer a presença de alguém e iniciar imediatamente um atendimento completo.",
+    success:
+      "Você identificou a importância de acolher quem chega sem abandonar quem já está sendo atendido. Organização também faz parte da qualidade da recepção."
+  },
+  {
+    title: "A MENSAGEM CONFUSA",
+    description:
+      "O segundo documento contém o registro de uma conversa. O problema parece estar na maneira como o profissional interpretou a necessidade do cliente.",
+    evidence: `
+      <p>👤 CLIENTE: "Já passei em três setores e ninguém resolve meu problema. Cada pessoa me manda para um lugar diferente!"</p>
+      <p>👨‍💼 ATENDENTE: "Senhor, deve ser porque o senhor não está procurando o setor correto."</p>
+      <p>👤 CLIENTE: "Mas foi justamente aqui que me mandaram vir!"</p>
+      <p>📌 OBSERVAÇÃO: O atendente não perguntou qual era o problema original do cliente.</p>
+    `,
+    question:
+      "Qual atitude teria maior chance de interromper esse ciclo de encaminhamentos incorretos?",
+    options: [
+      "Informar ao cliente que cada setor possui suas próprias responsabilidades e que ele deve procurar o setor correto.",
+      "Pedir que o cliente explique novamente tudo, sem fazer perguntas ou registrar informações.",
+      "Ouvir o relato, fazer perguntas para compreender a necessidade e confirmar se entendeu corretamente antes de encaminhar.",
+      "Encaminhar o cliente imediatamente para o setor com maior número de funcionários disponíveis."
+    ],
+    correct: 2,
+    digit: "8",
+    hint:
+      "O atendente ainda não sabe qual é a necessidade real do cliente. Pense no que precisa acontecer antes de indicar qualquer setor.",
+    success:
+      "Muito bem! Você identificou a importância da escuta ativa. Antes de oferecer uma solução, é necessário compreender corretamente a demanda."
+  },
+  {
+    title: "A INFORMAÇÃO SUSPEITA",
+    description:
+      "Uma nova evidência revela que o cliente recebeu uma informação que não correspondia à realidade. Descubra como o profissional deveria ter agido.",
+    evidence: `
+      <p>📌 PERGUNTA DO CLIENTE: "Gostaria de saber se meu cadastro já foi aprovado."</p>
+      <p>📌 SITUAÇÃO: O profissional da recepção não tem acesso ao sistema de aprovação e não recebeu nenhuma confirmação do setor responsável.</p>
+      <p>📌 RESPOSTA REGISTRADA: "Sim, provavelmente já foi aprovado. Pode ficar tranquilo!"</p>
+      <p>📌 RESULTADO: O cadastro ainda estava em análise.</p>
+    `,
+    question:
+      "Qual resposta seria mais adequada e profissional nessa situação?",
+    options: [
+      "Explicar que não possui a confirmação, consultar o setor responsável e informar ao cliente quando poderá retornar com uma resposta.",
+      "Dizer que está aprovado, pois isso evita que o cliente fique preocupado.",
+      "Informar que não sabe e pedir que o próprio cliente procure alguém que tenha acesso ao sistema.",
+      "Dizer que a aprovação deve acontecer em breve, mesmo sem conhecer o prazo."
+    ],
+    correct: 0,
+    digit: "3",
+    hint:
+      "Um profissional não precisa saber tudo, mas precisa saber como agir quando não tem uma informação. Pense na diferença entre inventar uma resposta e buscar uma confirmação.",
+    success:
+      "Correto! Transparência e responsabilidade são fundamentais. Uma informação inventada pode gerar expectativas incorretas e prejudicar a confiança na empresa."
+  },
+  {
+    title: "O ENCAMINHAMENTO FINAL",
+    description:
+      "O último registro apresenta uma situação delicada. Agora, além de resolver a demanda, é necessário demonstrar postura profissional e responsabilidade.",
+    evidence: `
+      <p>👤 CLIENTE: "Preciso consultar uma informação sobre o pagamento de um funcionário. Você pode me dizer o valor do salário dele?"</p>
+      <p>📌 CONTEXTO: O cliente não é o funcionário em questão e não possui autorização para acessar essa informação.</p>
+      <p>📌 REGRA: Informações pessoais e financeiras dos funcionários devem ser tratadas com confidencialidade.</p>
+      <p>📌 DESAFIO: O cliente insiste que precisa da informação imediatamente.</p>
+    `,
+    question:
+      "Como o profissional deve conduzir essa situação?",
+    options: [
+      "Informar o valor, desde que o cliente prometa não compartilhar a informação.",
+      "Explicar com cordialidade que não pode divulgar dados confidenciais e orientar o cliente sobre o canal adequado para sua solicitação.",
+      "Ignorar a pergunta e mudar de assunto para evitar um conflito.",
+      "Pedir que outro funcionário informe o valor, pois assim a responsabilidade não será sua."
+    ],
+    correct: 1,
+    digit: "1",
+    hint:
+      "Ser prestativo não significa atender qualquer solicitação. Observe a regra apresentada no documento e pense em como respeitá-la sem tratar o cliente com descortesia.",
+    success:
+      "Excelente! Um bom atendimento também exige ética, discrição e respeito à confidencialidade das informações."
+  }
+];
+
+let current = 0;
+let score = 100;
+let digits = [];
+let usedHints = [];
+let completed = false;
+
+function startGame() {
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("game").classList.remove("hidden");
+  renderStage();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderStage() {
+  const s = stages[current];
+
+  document.getElementById("stageLabel").textContent =
+    "INVESTIGAÇÃO 0" + (current + 1);
+
+  document.getElementById("stageTitle").textContent = s.title;
+  document.getElementById("stageDescription").textContent = s.description;
+  document.getElementById("evidenceContent").innerHTML = s.evidence;
+  document.getElementById("questionText").textContent = s.question;
+
+  document.getElementById("progressText").textContent =
+    "FASE 0" + (current + 1) + " DE 04";
+
+  document.getElementById("progressFill").style.width =
+    (current / 4 * 100) + "%";
+
+  document.getElementById("scoreText").textContent =
+    "PONTUAÇÃO: " + score;
+
+  document.getElementById("options").innerHTML = "";
+
+  s.options.forEach((option, index) => {
+    const label = document.createElement("label");
+    label.className = "option";
+    label.innerHTML = `
+      <input type="radio" name="answer" value="${index}">
+      <span>${String.fromCharCode(65+index)}. ${option}</span>
+    `;
+
+    label.addEventListener("click", () => {
+      document.querySelectorAll(".option").forEach(el =>
+        el.classList.remove("selected")
+      );
+      label.classList.add("selected");
+    });
+
+    document.getElementById("options").appendChild(label);
+  });
+
+  document.getElementById("reason").value = "";
+  document.getElementById("hintBox").style.display = "none";
+  document.getElementById("hintBox").textContent = "";
+  document.getElementById("feedback").className = "feedback";
+  document.getElementById("feedback").textContent = "";
+  document.getElementById("codeReveal").style.display = "none";
+  document.getElementById("submitBtn").disabled = false;
+  document.getElementById("submitBtn").style.opacity = "1";
+
+  updateCode();
+}
+
+function checkAnswer() {
+  if (completed) return;
+
+  const selected = document.querySelector('input[name="answer"]:checked');
+  const reason = document.getElementById("reason").value.trim();
+  const feedback = document.getElementById("feedback");
+
+  if (!selected) {
+    feedback.className = "feedback error";
+    feedback.textContent = "Selecione uma alternativa antes de continuar.";
+    return;
+  }
+
+  if (reason.length < 20) {
+    feedback.className = "feedback error";
+    feedback.textContent =
+      "Sua justificativa precisa ter pelo menos 20 caracteres. Explique melhor seu raciocínio!";
+    return;
+  }
+
+  const s = stages[current];
+
+  if (Number(selected.value) === s.correct) {
+    feedback.className = "feedback success";
+    feedback.textContent = s.success;
+
+    digits[current] = s.digit;
+
+    document.getElementById("revealedNumber").textContent = s.digit;
+    document.getElementById("revealMessage").textContent =
+      "Guarde este número! Ele será necessário no acesso final.";
+
+    document.getElementById("codeReveal").style.display = "block";
+    document.getElementById("submitBtn").disabled = true;
+    document.getElementById("submitBtn").style.opacity = ".4";
+
+    updateCode();
+
+  } else {
+    score = Math.max(0, score - 5);
+
+    feedback.className = "feedback error";
+    feedback.textContent =
+      "Ainda não! Releia as evidências. Existe uma informação importante no documento que precisa ser considerada. Tente novamente.";
+
+    document.getElementById("scoreText").textContent =
+      "PONTUAÇÃO: " + score;
+  }
+}
+
+function showHint() {
+  if (digits[current]) return;
+
+  const box = document.getElementById("hintBox");
+
+  if (usedHints.includes(current)) {
+    box.style.display = "block";
+    return;
+  }
+
+  usedHints.push(current);
+  score = Math.max(0, score - 10);
+
+  box.textContent = "💡 PISTA: " + stages[current].hint;
+  box.style.display = "block";
+
+  document.getElementById("scoreText").textContent =
+    "PONTUAÇÃO: " + score;
+}
+
+function updateCode() {
+  const result = [0,1,2,3].map(i => digits[i] || "_").join(" ");
+  document.getElementById("partialCode").textContent = result;
+}
+
+function nextStage() {
+  current++;
+
+  if (current >= stages.length) {
+    document.getElementById("game").classList.add("hidden");
+    document.getElementById("finalLock").classList.remove("hidden");
+    window.scrollTo({top:0,behavior:"smooth"});
+    return;
+  }
+
+  renderStage();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function checkFinalCode() {
+  const input = document.getElementById("finalCode").value.trim();
+  const feedback = document.getElementById("finalFeedback");
+  const correctCode = stages.map(s => s.digit).join("");
+
+  if (input === correctCode) {
+    completed = true;
+    document.getElementById("finalLock").classList.add("hidden");
+    document.getElementById("ending").classList.remove("hidden");
+
+    document.getElementById("finalScore").textContent =
+      "PONTUAÇÃO FINAL: " + score + " / 100";
+
+    window.scrollTo({top:0,behavior:"smooth"});
+  } else {
+    feedback.className = "feedback error";
+    feedback.textContent =
+      "Código incorreto! Confira os quatro números e a ordem em que foram descobertos.";
+  }
+}
+
+function finishGame() {
+  const reflection = document.getElementById("reflection").value.trim();
+  const thanks = document.getElementById("thanks");
+
+  if (reflection.length < 20) {
+    thanks.className = "feedback error";
+    thanks.textContent =
+      "Escreva uma reflexão um pouco mais completa antes de finalizar.";
+    thanks.style.display = "block";
+    return;
+  }
+
+  thanks.className = "feedback success";
+  thanks.style.display = "block";
+  thanks.textContent =
+    "Investigação finalizada! Sua análise foi registrada nesta tela. Parabéns por concluir a Operação Recepção!";
+}
+</script>
+</body>
+</html>
